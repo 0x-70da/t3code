@@ -8,6 +8,8 @@ import {
   type SkillsShSearchInput,
   type SkillsShSearchResult,
   type SkillsShSkill,
+  type SkillsShUpdateInput,
+  type SkillsShUpdateResult,
 } from "@t3tools/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -106,6 +108,27 @@ export function skillsShInstallArgs(input: SkillsShInstallInput): ReadonlyArray<
   ];
 }
 
+export function skillsShUpdateArgs(input: SkillsShUpdateInput): ReadonlyArray<string> {
+  return [
+    "--yes",
+    "skills",
+    "update",
+    input.skillId,
+    input.scope === "global" ? "--global" : "--project",
+    "--yes",
+  ];
+}
+
+/**
+ * The skills CLI exits 0 even when nothing matched, so its output decides:
+ * "up to date" is a current skill, "No installed skills found" is a failure.
+ */
+export function parseSkillsShUpdateOutput(output: string): "updated" | "current" | "missing" {
+  if (/no installed skills found/i.test(output)) return "missing";
+  if (/up to date/i.test(output)) return "current";
+  return "updated";
+}
+
 export class SkillsSh extends Context.Service<
   SkillsSh,
   {
@@ -115,6 +138,9 @@ export class SkillsSh extends Context.Service<
     readonly install: (
       input: SkillsShInstallInput,
     ) => Effect.Effect<SkillsShInstallResult, SkillsShOperationError>;
+    readonly update: (
+      input: SkillsShUpdateInput,
+    ) => Effect.Effect<SkillsShUpdateResult, SkillsShOperationError>;
   }
 >()("t3/provider/SkillsSh") {}
 
@@ -218,7 +244,54 @@ const make = Effect.gen(function* () {
     return { skillId: input.skillId, scope: input.scope, agent };
   });
 
-  return SkillsSh.of({ search, install });
+  const update = Effect.fn("SkillsSh.update")(function* (input: SkillsShUpdateInput) {
+    if (!SKILLS_SH_SKILL_ID_PATTERN.test(input.skillId)) {
+      return yield* new SkillsShOperationError({
+        reason: "invalid_skill",
+        message: "That skill cannot be updated from skills.sh.",
+      });
+    }
+    if (input.scope === "project" && !input.cwd) {
+      return yield* new SkillsShOperationError({
+        reason: "invalid_skill",
+        message: "A project update needs the project folder.",
+      });
+    }
+    const output = yield* processRunner
+      .run({
+        command: "npx",
+        args: skillsShUpdateArgs(input),
+        cwd: input.cwd,
+        timeout: INSTALL_TIMEOUT,
+        env: { DISABLE_TELEMETRY: "1", DO_NOT_TRACK: "1" },
+      })
+      .pipe(
+        Effect.mapError(
+          (cause) =>
+            new SkillsShOperationError({
+              reason: "update_failed",
+              message: `Could not update ${input.skillId}. Is Node.js with npx available on this machine?`,
+              cause,
+            }),
+        ),
+      );
+    const outcome = parseSkillsShUpdateOutput(`${output.stdout}\n${output.stderr}`);
+    if (output.code !== 0 || output.timedOut || outcome === "missing") {
+      const detail = output.stderr.trim().split("\n").at(-1)?.slice(0, 300);
+      return yield* new SkillsShOperationError({
+        reason: "update_failed",
+        message:
+          outcome === "missing"
+            ? `${input.skillId} is not installed in that scope, so there is nothing to update.`
+            : detail
+              ? `Could not update ${input.skillId}: ${detail}`
+              : `Could not update ${input.skillId}.`,
+      });
+    }
+    return { skillId: input.skillId, scope: input.scope, updated: outcome === "updated" };
+  });
+
+  return SkillsSh.of({ search, install, update });
 });
 
 export const layer = Layer.effect(SkillsSh, make).pipe(Layer.provide(ProcessRunner.layer));

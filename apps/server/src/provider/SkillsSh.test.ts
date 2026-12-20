@@ -3,8 +3,10 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   parseSkillsShSearchResponse,
+  parseSkillsShUpdateOutput,
   skillsCliAgentForDriver,
   skillsShInstallArgs,
+  skillsShUpdateArgs,
 } from "./SkillsSh.ts";
 
 describe("parseSkillsShSearchResponse", () => {
@@ -103,5 +105,25 @@ describe("skillsCliAgentForDriver", () => {
     expect(skillsCliAgentForDriver("kiro")).toBe("kiro-cli");
     expect(skillsCliAgentForDriver("muse")).toBe("universal");
     expect(skillsCliAgentForDriver("acpRegistry")).toBe("universal");
+  });
+});
+
+describe("skillsShUpdateArgs", () => {
+  it("updates the project copy by default scope flag", () => {
+    expect(
+      skillsShUpdateArgs({ skillId: "find-skills", scope: "project", cwd: "/workspace/project" }),
+    ).toEqual(["--yes", "skills", "update", "find-skills", "--project", "--yes"]);
+  });
+
+  it("updates the global copy with --global", () => {
+    expect(skillsShUpdateArgs({ skillId: "find-skills", scope: "global" })).toContain("--global");
+  });
+});
+
+describe("parseSkillsShUpdateOutput", () => {
+  it("reads the CLI outcomes, including its exit-0 miss", () => {
+    expect(parseSkillsShUpdateOutput("✓ All project skills are up to date")).toBe("current");
+    expect(parseSkillsShUpdateOutput("No installed skills found matching: nope")).toBe("missing");
+    expect(parseSkillsShUpdateOutput("Updated find-skills")).toBe("updated");
   });
 });

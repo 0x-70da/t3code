@@ -70,6 +70,7 @@ const SIDE_COMMAND_DESCRIPTION = msg("Ask a side question in a new side chat");
 const BTW_COMMAND_DESCRIPTION = msg("Same as /side");
 const FORK_COMMAND_DESCRIPTION = msg("Fork from the last response");
 const CLEAR_COMMAND_DESCRIPTION = msg("Start a fresh session; earlier messages stay visible");
+const SKILLS_COMMAND_DESCRIPTION = msg("Browse and install skills from skills.sh");
 const EMPTY_PULL_REQUEST_LIST_TARGETS: ReadonlyArray<EnvironmentQueryTarget<PullRequestListInput>> =
   [];
 
@@ -94,6 +95,7 @@ export function useComposerMenuItems({
   selectedProviderSlashCommands,
   showSkillsInSlashMenu,
   skillsShSearchEnabled,
+  skillsCommandAvailable,
   workspaceSkillsScanning,
   questionAttachmentTarget,
   modelMentions,
@@ -118,6 +120,8 @@ export function useComposerMenuItems({
   readonly showSkillsInSlashMenu: boolean;
   /** Remote skills.sh results belong to `$` invocation, never the `:` expander. */
   readonly skillsShSearchEnabled: boolean;
+  /** The `/skills` browser installs and updates, so it needs the same permission. */
+  readonly skillsCommandAvailable: boolean;
   readonly workspaceSkillsScanning: boolean;
   readonly questionAttachmentTarget: DraftId | null;
   readonly modelMentions: {
@@ -351,6 +355,17 @@ export function useComposerMenuItems({
               },
             ] as const)
           : []),
+        ...(skillsCommandAvailable
+          ? ([
+              {
+                id: "slash:skills",
+                type: "slash-command",
+                command: "skills",
+                label: "/skills",
+                description: messages(SKILLS_COMMAND_DESCRIPTION),
+              },
+            ] as const)
+          : []),
         ...(freshSessionAvailable
           ? ([
               {
@@ -393,10 +408,12 @@ export function useComposerMenuItems({
           (skill.scope ? gt`${{ scope: skill.scope }} skill` : ""),
       }));
       // T3's `/clear` replaces the provider's, which would clear a session T3 still treats as live.
+      // T3's `/skills` likewise replaces a provider command of the same name.
       const visibleProviderSlashCommandItems = providerSlashCommandItems.filter(
         (item) =>
           (item.command.name !== "compact" || compactSlashCommandAvailable) &&
           item.command.name !== "fork" &&
+          item.command.name !== "skills" &&
           (item.command.name !== "clear" || !freshSessionAvailable),
       );
       const slashCommandItems = slashCommandItemsForPromptPosition(

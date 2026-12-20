@@ -2002,6 +2002,14 @@ export function createServerEnvironmentAtoms<R, E>(
           `${environmentId}:${input.source}@${input.skillId}:${input.scope}`,
       },
     }),
+    updateSkillsShSkill: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:skills-sh:update",
+      tag: WS_METHODS.serverUpdateSkillsShSkill,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.skillId}:${input.scope}`,
+      },
+    }),
     prepareAcpRegistryAgent: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:acp-registry:prepare",
       tag: WS_METHODS.serverPrepareAcpRegistryAgent,

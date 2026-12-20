@@ -93,6 +93,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.serverSearchAcpRegistry]: "server",
   [WS_METHODS.serverSearchSkillsSh]: "server",
   [WS_METHODS.serverInstallSkillsShSkill]: "server",
+  [WS_METHODS.serverUpdateSkillsShSkill]: "server",
   [WS_METHODS.serverPrepareAcpRegistryAgent]: "server",
   [WS_METHODS.serverUninstallAcpRegistryManagedBinary]: "server",
   [WS_METHODS.serverAcceptAcpRegistryUrlAuth]: "server",

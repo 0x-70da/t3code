@@ -14,6 +14,7 @@ import {
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
   providerSkillInstructions,
+  annotateSkillsShSkills,
   installableSkillsShSkills,
   isProviderWorkspaceSnapshotScanning,
   resolveProviderMentionSkillsForCwd,
@@ -361,5 +362,50 @@ describe("installableSkillsShSkills", () => {
 
   it("drops names already installed, even from another source", () => {
     expect(installableSkillsShSkills(remote, [{ name: "Find-Skills" }])).toEqual([remote[1]]);
+  });
+});
+
+describe("annotateSkillsShSkills", () => {
+  const remote = [
+    {
+      id: "vercel-labs/skills/find-skills",
+      source: "vercel-labs/skills",
+      skillId: "find-skills",
+      name: "find-skills",
+      installs: 100,
+    },
+    {
+      id: "other/repo/review",
+      source: "other/repo",
+      skillId: "review",
+      name: "review",
+      installs: 5,
+    },
+    {
+      id: "other/repo/deploy",
+      source: "other/repo",
+      skillId: "deploy",
+      name: "deploy",
+      installs: 5,
+    },
+  ];
+
+  it("marks installed skills with their update scope", () => {
+    const rows = annotateSkillsShSkills(remote, [
+      {
+        name: "find-skills",
+        path: "/project/.agents/skills/find-skills/SKILL.md",
+        scope: "project",
+      },
+      { name: "review", path: "/home/user/.agents/skills/review/SKILL.md", scope: "user" },
+    ]);
+    expect(rows.map((row) => row.installedScope)).toEqual(["project", "global", null]);
+  });
+
+  it("keeps unknown scopes installed without guessing", () => {
+    const rows = annotateSkillsShSkills(remote, [
+      { name: "deploy", path: "/elsewhere/deploy/SKILL.md" },
+    ]);
+    expect(rows[2]?.installedScope).toBe("unknown");
   });
 });

@@ -4039,6 +4039,11 @@ const layerWsRpc = (
               "skills_sh.skill_id": input.skillId,
               "skills_sh.scope": input.scope,
             }).pipe(Effect.andThen(skillsSh.install(input))),
+          [WS_METHODS.serverUpdateSkillsShSkill]: (input) =>
+            Effect.annotateCurrentSpan({
+              "skills_sh.skill_id": input.skillId,
+              "skills_sh.scope": input.scope,
+            }).pipe(Effect.andThen(skillsSh.update(input))),
           [WS_METHODS.serverPrepareAcpRegistryAgent]: (input) =>
             Effect.annotateCurrentSpan({ "acp_registry.agent_id": input.agentId }).pipe(
               Effect.andThen(

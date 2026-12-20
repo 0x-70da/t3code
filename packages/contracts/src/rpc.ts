@@ -107,6 +107,8 @@ import {
   SkillsShOperationError,
   SkillsShSearchInput,
   SkillsShSearchResult,
+  SkillsShUpdateInput,
+  SkillsShUpdateResult,
 } from "./skillsSh.ts";
 import { ExternalLauncherError, LaunchEditorInput } from "./editor.ts";
 import {
@@ -688,6 +690,7 @@ export const WS_METHODS = {
   serverSearchAcpRegistry: "server.searchAcpRegistry",
   serverSearchSkillsSh: "server.searchSkillsSh",
   serverInstallSkillsShSkill: "server.installSkillsShSkill",
+  serverUpdateSkillsShSkill: "server.updateSkillsShSkill",
   serverPrepareAcpRegistryAgent: "server.prepareAcpRegistryAgent",
   serverUninstallAcpRegistryManagedBinary: "server.uninstallAcpRegistryManagedBinary",
   serverAcceptAcpRegistryUrlAuth: "server.acceptAcpRegistryUrlAuth",
@@ -1238,6 +1241,12 @@ const WsServerSearchSkillsShRpc = Rpc.make(WS_METHODS.serverSearchSkillsSh, {
 const WsServerInstallSkillsShSkillRpc = Rpc.make(WS_METHODS.serverInstallSkillsShSkill, {
   payload: SkillsShInstallInput,
   success: SkillsShInstallResult,
+  error: Schema.Union([SkillsShOperationError, EnvironmentAuthorizationError]),
+});
+
+const WsServerUpdateSkillsShSkillRpc = Rpc.make(WS_METHODS.serverUpdateSkillsShSkill, {
+  payload: SkillsShUpdateInput,
+  success: SkillsShUpdateResult,
   error: Schema.Union([SkillsShOperationError, EnvironmentAuthorizationError]),
 });
 
@@ -2866,6 +2875,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerSearchAcpRegistryRpc,
   WsServerSearchSkillsShRpc,
   WsServerInstallSkillsShSkillRpc,
+  WsServerUpdateSkillsShSkillRpc,
   WsServerPrepareAcpRegistryAgentRpc,
   WsServerUninstallAcpRegistryManagedBinaryRpc,
   WsServerAcceptAcpRegistryUrlAuthRpc,

@@ -159,6 +159,7 @@ import { ComposerStashBadge } from "./ComposerStashBadge";
 import { ComposerStashMenu } from "./ComposerStashMenu";
 import { useComposerTriggerState } from "./useComposerTriggerState";
 import { useComposerMenuItems } from "./useComposerMenuItems";
+import { SkillsShBrowserDialog } from "./SkillsShBrowserDialog";
 import { SkillsShInstallDialog } from "./SkillsShInstallDialog";
 import { useComposerMultilinePrompt } from "./useComposerMultilinePrompt";
 import {
@@ -1129,6 +1130,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   const [installingSkillsShScope, setInstallingSkillsShScope] =
     useState<SkillsShInstallScope | null>(null);
   const [skillsShInstallError, setSkillsShInstallError] = useState<string | null>(null);
+  const [skillsShBrowserOpen, setSkillsShBrowserOpen] = useState(false);
   const canInstallSkillsShSkill = useAtomValue(
     serverEnvironment.installSkillsShSkill.permissionAtom(environmentId),
   );
@@ -1567,6 +1569,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       !activePendingProgress &&
       composerTrigger?.kind === "skill" &&
       prompt[composerTrigger.rangeStart] === "$",
+    skillsCommandAvailable: canInstallSkillsShSkill && !activePendingProgress,
     workspaceSkillsScanning,
     questionAttachmentTarget,
     modelMentions: { instanceEntries: providerInstanceEntries, modelOptionsByInstance },
@@ -2650,6 +2653,17 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       return;
     }
     if (item.type === "slash-command") {
+      if (item.command === "skills") {
+        const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, "", {
+          expectedText: snapshot.value.slice(trigger.rangeStart, trigger.rangeEnd),
+          focusEditorAfterReplace: false,
+        });
+        if (applied) {
+          setComposerHighlightedItemId(null);
+          setSkillsShBrowserOpen(true);
+        }
+        return;
+      }
       if (item.command === "model") {
         const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, "", {
           expectedText: snapshot.value.slice(trigger.rangeStart, trigger.rangeEnd),
@@ -3102,6 +3116,24 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       event?.preventDefault();
       if (isSendBusy || environmentUnavailable !== null) return false;
       onResume();
+      return true;
+    }
+    // `/skills` is a T3 command, never a message for the agent.
+    if (
+      promptRef.current.trim() === "/skills" &&
+      canInstallSkillsShSkill &&
+      !activePendingProgress &&
+      !composerDraftHasNonPromptContent(getComposerDraft(composerDraftTarget))
+    ) {
+      event?.preventDefault();
+      if (
+        applyPromptReplacement(0, promptRef.current.length, "", {
+          expectedText: promptRef.current,
+          focusEditorAfterReplace: false,
+        })
+      ) {
+        setSkillsShBrowserOpen(true);
+      }
       return true;
     }
     const submission = submitComposerDraft({
@@ -5207,6 +5239,26 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   onSelect={onSelectComposerItemStable}
                 />
               </DeferredComposerCommandMenuLayer>
+              <SkillsShBrowserDialog
+                open={skillsShBrowserOpen}
+                environmentId={environmentId}
+                driver={selectedProvider}
+                cwd={gitCwd}
+                installedSkills={selectedProviderSkills}
+                onCatalogChanged={() => {
+                  if (selectedProviderEntry?.instanceId) {
+                    void refreshProvidersAfterSkillInstall({
+                      environmentId,
+                      input: {
+                        instanceId: selectedProviderEntry.instanceId,
+                        ...(gitCwd ? { cwd: gitCwd } : {}),
+                        fresh: true,
+                      },
+                    });
+                  }
+                }}
+                onClose={() => setSkillsShBrowserOpen(false)}
+              />
               <SkillsShInstallDialog
                 skill={pendingSkillsShSkill?.skill ?? null}
                 installingScope={installingSkillsShScope}

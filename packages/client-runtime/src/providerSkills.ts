@@ -87,6 +87,43 @@ export function installableSkillsShSkills(
   );
 }
 
+export type SkillsShInstalledScope = "project" | "global" | "unknown";
+
+export interface AnnotatedSkillsShSkill {
+  readonly skill: SkillsShSkill;
+  /** Null when the provider does not already have this skill. */
+  readonly installedScope: SkillsShInstalledScope | null;
+}
+
+/**
+ * Marks remote results the provider already has, for surfaces that show
+ * installed skills with an update action instead of hiding them. Matching is
+ * by name, like the picker: a same-named skill from another source still
+ * counts as installed, because `$name` would invoke that one.
+ */
+export function annotateSkillsShSkills(
+  remote: ReadonlyArray<SkillsShSkill>,
+  installed: ReadonlyArray<Pick<ServerProviderSkill, "name" | "path" | "scope">>,
+): AnnotatedSkillsShSkill[] {
+  const byName = new Map(installed.map((skill) => [skillNameKey(skill), skill]));
+  return remote.map((skill) => {
+    const match =
+      byName.get(providerSkillSearchText(skill.skillId)) ??
+      byName.get(providerSkillSearchText(skill.name));
+    if (!match) return { skill, installedScope: null };
+    const kind = resolveProviderSkillSourceKind(match);
+    return {
+      skill,
+      installedScope:
+        kind === "project" || kind === "repo"
+          ? "project"
+          : kind === "personal"
+            ? "global"
+            : "unknown",
+    };
+  });
+}
+
 export function getProviderSkillsForSlashMenu(
   skills: ReadonlyArray<ServerProviderSkill>,
   showSkillsInSlashMenu: boolean,

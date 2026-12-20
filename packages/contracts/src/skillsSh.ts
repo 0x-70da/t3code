@@ -69,10 +69,26 @@ export const SkillsShInstallResult = Schema.Struct({
 });
 export type SkillsShInstallResult = typeof SkillsShInstallResult.Type;
 
+export const SkillsShUpdateInput = Schema.Struct({
+  skillId: SkillsShSkillId,
+  scope: SkillsShInstallScope,
+  /** Workspace folder for project updates; ignored for global updates. */
+  cwd: Schema.optionalKey(TrimmedNonEmptyString.check(Schema.isMaxLength(4_096))),
+});
+export type SkillsShUpdateInput = typeof SkillsShUpdateInput.Type;
+
+export const SkillsShUpdateResult = Schema.Struct({
+  skillId: SkillsShSkillId,
+  scope: SkillsShInstallScope,
+  /** False when the skills CLI reports the skill is already current. */
+  updated: Schema.Boolean,
+});
+export type SkillsShUpdateResult = typeof SkillsShUpdateResult.Type;
+
 export class SkillsShOperationError extends Schema.TaggedError<SkillsShOperationError>()(
   "SkillsShOperationError",
   {
-    reason: Schema.Literals(["search_failed", "install_failed", "invalid_skill"]),
+    reason: Schema.Literals(["search_failed", "install_failed", "update_failed", "invalid_skill"]),
     message: Schema.String,
     cause: Schema.optionalKey(Schema.Defect()),
   },
