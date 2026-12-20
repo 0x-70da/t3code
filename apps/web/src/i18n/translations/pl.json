@@ -25558,5 +25558,22 @@
   "1c62629150f90c20": "Wszystkie repozytoria tego właściciela",
   "d474542c17ada902": "Dodaj nadpisanie",
   "8077d6efcae6cf94": "Wczytywanie zgłoszeń",
-  "cd87cdd348f8dc82": "Nie udało się wczytać zgłoszeń"
+  "cd87cdd348f8dc82": "Nie udało się wczytać zgłoszeń",
+  "cff7fe6126988bc8": "Zainstalowano globalnie. Uruchom ponownie sesję agenta, jeśli się nie pojawi.",
+  "1839fb9ecf0a7897": ["Nie udało się zaktualizować ", ["name"], "."],
+  "4d68b4932ac47791": "Zaktualizowano. Uruchom ponownie sesję agenta, aby użyć nowej wersji.",
+  "d0b631cd51eb2efd": "Już aktualne.",
+  "5d7ae7f0dd67667d": "Szukaj w skills.sh",
+  "575b4e34f4576b23": "Aktualizowanie...",
+  "b3a5bb84e86727df": "Aktualizuj projekt",
+  "66862e9564f53947": "Aktualizuj globalnie",
+  "6b1da89bf7daab6e": "Aktualizuj",
+  "782867efbedd6556": "Przeglądaj i instaluj skille z skills.sh",
+  "761b493e0afff3aa": "Przeglądaj skills.sh",
+  "3aff7bdafe14da64": "Skille to instrukcje, których przestrzega twój agent, więc instaluj tylko zaufane. Najpierw sprawdź źródło i audyty na skills.sh.",
+  "cb15077a950e13f4": "Wpisz co najmniej dwa znaki, aby szukać w skills.sh.",
+  "016bc24407015f6b": "Szukanie...",
+  "02db5dfb11a89c9c": "Nie udało się przeszukać skills.sh. Sprawdź połączenie i spróbuj ponownie.",
+  "2a4ea5a2928c4f71": "Żaden skill nie pasuje do tego wyszukiwania.",
+  "5c174688fdb31c00": "Zainstalowano"
 }

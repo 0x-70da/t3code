@@ -23874,5 +23874,22 @@
   "1c62629150f90c20": "Todos os repositórios deste proprietário",
   "d474542c17ada902": "Adicionar substituição",
   "8077d6efcae6cf94": "Carregando issues",
-  "cd87cdd348f8dc82": "Não foi possível carregar as issues"
+  "cd87cdd348f8dc82": "Não foi possível carregar as issues",
+  "cff7fe6126988bc8": "Instalado globalmente. Reinicie a sessão do agente se não aparecer.",
+  "1839fb9ecf0a7897": ["Não foi possível atualizar ", ["name"], "."],
+  "4d68b4932ac47791": "Atualizado. Reinicie a sessão do agente para usar a nova versão.",
+  "d0b631cd51eb2efd": "Já está atualizado.",
+  "5d7ae7f0dd67667d": "Pesquisar no skills.sh",
+  "575b4e34f4576b23": "Atualizando...",
+  "b3a5bb84e86727df": "Atualizar projeto",
+  "66862e9564f53947": "Atualizar global",
+  "6b1da89bf7daab6e": "Atualizar",
+  "782867efbedd6556": "Explorar e instalar skills do skills.sh",
+  "761b493e0afff3aa": "Explorar skills.sh",
+  "3aff7bdafe14da64": "Skills são instruções que seu agente segue, então instale apenas as confiáveis. Verifique primeiro a fonte e as auditorias no skills.sh.",
+  "cb15077a950e13f4": "Digite pelo menos dois caracteres para pesquisar no skills.sh.",
+  "016bc24407015f6b": "Pesquisando...",
+  "02db5dfb11a89c9c": "Não foi possível pesquisar no skills.sh. Verifique sua conexão e tente novamente.",
+  "2a4ea5a2928c4f71": "Nenhuma skill corresponde a essa pesquisa.",
+  "5c174688fdb31c00": "Instalado"
 }
