@@ -23698,5 +23698,22 @@
   "1c62629150f90c20": "Alla repon som ägaren har",
   "d474542c17ada902": "Lägg till åsidosättning",
   "8077d6efcae6cf94": "Läser in ärenden",
-  "cd87cdd348f8dc82": "Kunde inte läsa in ärenden"
+  "cd87cdd348f8dc82": "Kunde inte läsa in ärenden",
+  "cff7fe6126988bc8": "Installerat globalt. Starta om agentsessionen om den inte visas.",
+  "1839fb9ecf0a7897": ["Kunde inte uppdatera ", ["name"], "."],
+  "4d68b4932ac47791": "Uppdaterat. Starta om agentsessionen för att använda den nya versionen.",
+  "d0b631cd51eb2efd": "Redan uppdaterat.",
+  "5d7ae7f0dd67667d": "Sök på skills.sh",
+  "575b4e34f4576b23": "Uppdaterar...",
+  "b3a5bb84e86727df": "Uppdatera projekt",
+  "66862e9564f53947": "Uppdatera globalt",
+  "6b1da89bf7daab6e": "Uppdatera",
+  "782867efbedd6556": "Bläddra och installera skills från skills.sh",
+  "761b493e0afff3aa": "Bläddra på skills.sh",
+  "3aff7bdafe14da64": "Skills är instruktioner som din agent följer, så installera bara sådana du litar på. Kontrollera först källan och granskningarna på skills.sh.",
+  "cb15077a950e13f4": "Skriv minst två tecken för att söka på skills.sh.",
+  "016bc24407015f6b": "Söker...",
+  "02db5dfb11a89c9c": "Kunde inte söka på skills.sh. Kontrollera anslutningen och försök igen.",
+  "2a4ea5a2928c4f71": "Inga skills matchar sökningen.",
+  "5c174688fdb31c00": "Installerat"
 }
