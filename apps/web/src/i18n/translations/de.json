@@ -23928,5 +23928,22 @@
   "1c62629150f90c20": "Alle Repositorys dieses Besitzers",
   "d474542c17ada902": "Überschreibung hinzufügen",
   "8077d6efcae6cf94": "Issues werden geladen",
-  "cd87cdd348f8dc82": "Issues konnten nicht geladen werden"
+  "cd87cdd348f8dc82": "Issues konnten nicht geladen werden",
+  "cff7fe6126988bc8": "Global installiert. Starten Sie die Agentensitzung neu, wenn es nicht erscheint.",
+  "1839fb9ecf0a7897": ["Konnte ", ["name"], " nicht aktualisieren."],
+  "4d68b4932ac47791": "Aktualisiert. Starten Sie die Agentensitzung neu, um die neue Version zu übernehmen.",
+  "d0b631cd51eb2efd": "Bereits aktuell.",
+  "5d7ae7f0dd67667d": "skills.sh durchsuchen",
+  "575b4e34f4576b23": "Aktualisieren...",
+  "b3a5bb84e86727df": "Projekt aktualisieren",
+  "66862e9564f53947": "Global aktualisieren",
+  "6b1da89bf7daab6e": "Aktualisieren",
+  "782867efbedd6556": "Skills von skills.sh durchsuchen und installieren",
+  "761b493e0afff3aa": "skills.sh durchsuchen",
+  "3aff7bdafe14da64": "Skills sind Anweisungen, denen Ihr Agent folgt. Installieren Sie daher nur vertrauenswürdige. Prüfen Sie zuerst die Quelle und Audits auf skills.sh.",
+  "cb15077a950e13f4": "Geben Sie mindestens zwei Zeichen ein, um skills.sh zu durchsuchen.",
+  "016bc24407015f6b": "Suchen...",
+  "02db5dfb11a89c9c": "skills.sh konnte nicht durchsucht werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "2a4ea5a2928c4f71": "Keine Skills entsprechen dieser Suche.",
+  "5c174688fdb31c00": "Installiert"
 }
